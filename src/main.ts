@@ -1,21 +1,11 @@
-// CMPM 121 Smelly Code Activity
-
-// This variable keeps track of the counter
 let counter = 0;
+const headerLabel = "increment",
+  counterLabel = "counter",
+  decrementLabel = "decrement",
+  resetLabel = "reset";
 
 function setup() {
-  const headerLabel = "increment",
-    counterLabel = "counter",
-    decrementLabel = "decrement",
-    resetLabel = "reset";
-  // Create the HTML for the counter
-  document.body.innerHTML = `
-  <h1>CMPM 121 Project</h1>
-    <p>Counter: <span id="${counterLabel}">0</span></p>
-    <button id="${headerLabel}">Click Me!</button>
-    <button id="${decrementLabel}">Decrement</button>
-    <button id="${resetLabel}">Reset</button>
-  `;
+  initializePageHTML();
 
   const increaseButton = document.getElementById(headerLabel);
   const decreaseButton = document.getElementById(decrementLabel);
@@ -49,6 +39,16 @@ function handleCounterClick(counterElement: HTMLElement) {
   counterElement.innerHTML = `${counter}`;
   document.title = "Clicked " + counter;
   document.body.style.backgroundColor = counter % 2 ? "pink" : "lightblue";
+}
+
+function initializePageHTML() {
+  document.body.innerHTML = `
+  <h1>CMPM 121 Project</h1>
+    <p>Counter: <span id="${counterLabel}">0</span></p>
+    <button id="${headerLabel}">Click Me!</button>
+    <button id="${decrementLabel}">Decrement</button>
+    <button id="${resetLabel}">Reset</button>
+  `;
 }
 
 setup();
