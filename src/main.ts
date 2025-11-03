@@ -51,9 +51,4 @@ function handleCounterClick(counterElement: HTMLElement) {
   document.body.style.backgroundColor = counter % 2 ? "pink" : "lightblue";
 }
 
-function start() {
-  // Call setup to initialize the UI
-  setup();
-}
-// Start the counter app
-start();
+setup();
