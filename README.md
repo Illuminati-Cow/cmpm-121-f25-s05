@@ -1,40 +1,13 @@
-# Section 5 – Refactoring Code Smells in Practice
+# Refactoring Code Smells
 
-This activity is designed to help you practice identifying code smells and applying refactoring patterns to a real codebase in CMPM 121, Game Development Patterns.
+## Code Smells -> Refactorings
 
-## Assignment Instructions
-
-For this assignment, your task is to **analyze and improve the code in `src/main.ts`**:
-
-1. **Identify code smells**: Review the code and look for patterns that may cause maintenance issues, reduce readability, or introduce potential bugs.
-2. **Refactor**: Apply **refactoring patterns** as described in Fowler’s _Refactoring_ book to improve the code.
-3. **Document your work**: Once you have completed your refactoring:
-   - Rewrite this README.md
-   - List the **code smells** you identified
-   - Describe the **refactoring patterns** you applied and how they improved the code
-
-## Getting Started
-
-With Codespaces (or another environment supporting devcontainers):
-
-1. Run `deno task dev` to start the development server
-
-Without Codespaces (local VS Code):
-
-1. Install the [Deno](https://docs.deno.com/runtime/getting_started/installation/) runtime.
-2. Install the Deno VS Code extension (must be done only after installing Deno runtime).
-3. Run `./setup-hooks.sh` to enable pre-commit quality checks
-4. Run `deno task dev` to start the development server
-
-The setup script configures Git hooks to automatically run formatting, linting, and type checking before commits.
-
-## Deployment
-
-This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
-
-### Setup GitHub Pages Deployment
-
-1. Go to your repository's Settings → Pages
-2. Under "Source", select "GitHub Actions"
-3. The workflow will automatically deploy on pushes to the `main` branch
-4. Your site will be published at `https://<your-github-username>.github.io/<repository-name>/`
+1. Counter variable has undescriptive name "c" **->** rename to `counter`
+2. Header and id constant literals have undescriptive names and are only used in one location each, soon after their declaration **->** remove project name temp var and rename vars
+3. Button id constants are inconsistently named and some use literals **->** Change all to use consistent naming convention and extract literals into constants
+4. DOM vars have undescriptive names **->** Rename the DOM variables
+5. Setup function has many superflous comments **->** Remove comments in favor of obvious code
+6. Setup function is too long **->** Fixed by implementing the following refactorings and by extracting the setting of the innerHTML to a method
+7. null checks on DOM vars should be explicit **->** Instead of using implicit null to false comparison, explicity compare to null so that the code is self-documenting
+8. Duplicated logic differing only by one unique statement in all three event listeners **->** Extract method to deduplicate code and make it clearer that the buttons all do the same thing except for differing in how they affect the counter variable
+9. start function seems to be speculatively created, serving no purpose **->** Remove function and call `setup` directly
